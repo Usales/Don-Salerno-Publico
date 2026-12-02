@@ -169,8 +169,15 @@ const PIZZAS_TRAD_IDS = [
 /** IDs de refrigerantes lata 350 ml para combos. */
 const BEBIDAS_LATA_IDS = ['be-coca-lata', 'be-coca-zero-lata']
 
-/** IDs de refrigerantes 2 L para combos. */
-const BEBIDAS_2L_IDS = ['be-coca-2l', 'be-coca-zero-2l', 'be-guarana-2l', 'be-fanta-2l', 'be-sprite-2l']
+/** IDs de refrigerantes de garrafa (1,5 L e 2 L) para combos. */
+const BEBIDAS_GARRAFA_IDS = [
+  'be-guarana-15l',
+  'be-coca-2l',
+  'be-coca-zero-2l',
+  'be-guarana-2l',
+  'be-fanta-2l',
+  'be-sprite-2l',
+]
 
 export const produtos: Produto[] = [
   // Pizzas — Pequena 25 cm (6 fatias) e Grande 35 cm (8 fatias)
@@ -514,6 +521,16 @@ export const produtos: Produto[] = [
     imagemDestaque: '/bebidas/h2oh-limoneto-500ml.png',
     precos: { P: 10, M: 10, G: 10 },
   }),
+  bebidaItem({
+    id: 'be-guarana-15l',
+    slug: 'guarana-mineiro-15l',
+    nome: 'Refrigerante Guaraná Mineiro 1,5 L',
+    descricao: 'Guaraná Mineiro tradicional — garrafa PET 1,5 L.',
+    tempoPreparoMin: 2,
+    imagem: '/bebidas/guarana-mineiro-15l.png',
+    imagemDestaque: '/bebidas/guarana-mineiro-15l.png',
+    precos: { P: 10, M: 10, G: 10 },
+  }),
   /* Refrigerantes 2 L — usados nos combos (PNG em public/bebidas/) */
   bebidaItem({
     id: 'be-coca-2l',
@@ -697,8 +714,7 @@ export const produtos: Produto[] = [
     adicionais: adicionaisPadrao,
   },
   // ────────────────────────────────────────────────────────────
-  // COMBOS — base = pizzas com até 30% off; refri somado pelo preço cheio do cardápio
-  // (Pequena 25 cm · Grande 35 cm)
+  // COMBOS — pizzas no preço do tamanho (P 25 cm / G 35 cm) − R$ 5; refri no preço cheio
   // ────────────────────────────────────────────────────────────
   {
     id: 'cb1',
@@ -711,12 +727,12 @@ export const produtos: Produto[] = [
     tempoPreparoMin: 18,
     imagem: '/combos/combo-individual.png',
     imagemDestaque: '/combos/combo-individual.png',
-    precos: { P: 59, M: 59, G: 59 },
+    precos: { P: 34.9, M: 34.9, G: 34.9 },
     comboPrecoBebidaSeparado: true,
     massas: [],
     adicionais: [],
     comboItens: [
-      { id: 'pizza1', titulo: 'Pizza 25cm', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS },
+      { id: 'pizza1', titulo: 'Pizza 25cm', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS, tamanhoCodigo: 'P' },
       { id: 'bebida1', titulo: 'Refrigerante Lata 350ml', quantidade: 1, opcoesIds: BEBIDAS_LATA_IDS },
     ],
   },
@@ -725,19 +741,19 @@ export const produtos: Produto[] = [
     nome: 'Combo Casal',
     slug: 'combo-casal',
     categoria: 'combos',
-    descricao: '1 Pizza 35cm (qualquer sabor tradicional) + 1 Refrigerante 2L.',
-    ingredientes: ['Pizza 35cm (sabor tradicional)', 'Refrigerante 2L'],
+    descricao: '1 Pizza 35cm (qualquer sabor tradicional) + 1 Refrigerante 1,5 L ou 2 L.',
+    ingredientes: ['Pizza 35cm (sabor tradicional)', 'Refrigerante 1,5 L ou 2 L'],
     alergenos: ['Contém glúten e lactose.'],
     tempoPreparoMin: 22,
     imagem: '/combos/combo-casal.png',
     imagemDestaque: '/combos/combo-casal.png',
-    precos: { P: 70, M: 70, G: 70 },
+    precos: { P: 54.99, M: 54.99, G: 54.99 },
     comboPrecoBebidaSeparado: true,
     massas: [],
     adicionais: [],
     comboItens: [
-      { id: 'pizza1', titulo: 'Pizza 35cm', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS },
-      { id: 'bebida1', titulo: 'Refrigerante 2L', quantidade: 1, opcoesIds: BEBIDAS_2L_IDS },
+      { id: 'pizza1', titulo: 'Pizza 35cm', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS, tamanhoCodigo: 'G' },
+      { id: 'bebida1', titulo: 'Refrigerante 1,5 L ou 2 L', quantidade: 1, opcoesIds: BEBIDAS_GARRAFA_IDS },
     ],
   },
   {
@@ -745,19 +761,19 @@ export const produtos: Produto[] = [
     nome: 'Combo Dupla',
     slug: 'combo-dupla',
     categoria: 'combos',
-    descricao: '2 Pizzas 25cm (sabores tradicionais) + 1 Refrigerante 2L.',
-    ingredientes: ['2 Pizzas 25cm (sabores tradicionais)', 'Refrigerante 2L'],
+    descricao: '2 Pizzas 25cm (sabores tradicionais) + 1 Refrigerante 1,5 L ou 2 L.',
+    ingredientes: ['2 Pizzas 25cm (sabores tradicionais)', 'Refrigerante 1,5 L ou 2 L'],
     alergenos: ['Contém glúten e lactose.'],
     tempoPreparoMin: 25,
     imagem: '/combos/combo-dupla.png',
-    precos: { P: 84, M: 84, G: 84 },
+    precos: { P: 74.8, M: 74.8, G: 74.8 },
     comboPrecoBebidaSeparado: true,
     massas: [],
     adicionais: [],
     comboItens: [
-      { id: 'pizza1', titulo: 'Pizza 25cm (1ª)', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS },
-      { id: 'pizza2', titulo: 'Pizza 25cm (2ª)', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS },
-      { id: 'bebida1', titulo: 'Refrigerante 2L', quantidade: 1, opcoesIds: BEBIDAS_2L_IDS },
+      { id: 'pizza1', titulo: 'Pizza 25cm (1ª)', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS, tamanhoCodigo: 'P' },
+      { id: 'pizza2', titulo: 'Pizza 25cm (2ª)', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS, tamanhoCodigo: 'P' },
+      { id: 'bebida1', titulo: 'Refrigerante 1,5 L ou 2 L', quantidade: 1, opcoesIds: BEBIDAS_GARRAFA_IDS },
     ],
   },
   {
@@ -765,20 +781,20 @@ export const produtos: Produto[] = [
     nome: 'Combo Premium',
     slug: 'combo-premium',
     categoria: 'combos',
-    descricao: '1 Pizza 35cm (sabor tradicional) + 1 Pizza 25cm (sabor tradicional) + 1 Refrigerante 2L.',
-    ingredientes: ['Pizza 35cm (sabor tradicional)', 'Pizza 25cm (sabor tradicional)', 'Refrigerante 2L'],
+    descricao: '1 Pizza 35cm (sabor tradicional) + 1 Pizza 25cm (sabor tradicional) + 1 Refrigerante 1,5 L ou 2 L.',
+    ingredientes: ['Pizza 35cm (sabor tradicional)', 'Pizza 25cm (sabor tradicional)', 'Refrigerante 1,5 L ou 2 L'],
     alergenos: ['Contém glúten e lactose.'],
     tempoPreparoMin: 28,
     imagem: '/combos/combo-premium.png',
     imagemDestaque: '/combos/combo-premium.png',
-    precos: { P: 98, M: 98, G: 98 },
+    precos: { P: 94.89, M: 94.89, G: 94.89 },
     comboPrecoBebidaSeparado: true,
     massas: [],
     adicionais: [],
     comboItens: [
-      { id: 'pizza1', titulo: 'Pizza 35cm', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS },
-      { id: 'pizza2', titulo: 'Pizza 25cm', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS },
-      { id: 'bebida1', titulo: 'Refrigerante 2L', quantidade: 1, opcoesIds: BEBIDAS_2L_IDS },
+      { id: 'pizza1', titulo: 'Pizza 35cm', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS, tamanhoCodigo: 'G' },
+      { id: 'pizza2', titulo: 'Pizza 25cm', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS, tamanhoCodigo: 'P' },
+      { id: 'bebida1', titulo: 'Refrigerante 1,5 L ou 2 L', quantidade: 1, opcoesIds: BEBIDAS_GARRAFA_IDS },
     ],
   },
   {
@@ -786,20 +802,20 @@ export const produtos: Produto[] = [
     nome: 'Combo Família',
     slug: 'combo-familia',
     categoria: 'combos',
-    descricao: '2 Pizzas 35cm (sabores tradicionais) + 1 Refrigerante 2L.',
-    ingredientes: ['2 Pizzas 35cm (sabores tradicionais)', 'Refrigerante 2L'],
+    descricao: '2 Pizzas 35cm (sabores tradicionais) + 1 Refrigerante 1,5 L ou 2 L.',
+    ingredientes: ['2 Pizzas 35cm (sabores tradicionais)', 'Refrigerante 1,5 L ou 2 L'],
     alergenos: ['Contém glúten e lactose.'],
     tempoPreparoMin: 30,
     imagem: '/combos/combo-familia.png',
     imagemDestaque: '/combos/combo-familia.png',
-    precos: { P: 112, M: 112, G: 112 },
+    precos: { P: 114.98, M: 114.98, G: 114.98 },
     comboPrecoBebidaSeparado: true,
     massas: [],
     adicionais: [],
     comboItens: [
-      { id: 'pizza1', titulo: 'Pizza 35cm (1ª)', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS },
-      { id: 'pizza2', titulo: 'Pizza 35cm (2ª)', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS },
-      { id: 'bebida1', titulo: 'Refrigerante 2L', quantidade: 1, opcoesIds: BEBIDAS_2L_IDS },
+      { id: 'pizza1', titulo: 'Pizza 35cm (1ª)', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS, tamanhoCodigo: 'G' },
+      { id: 'pizza2', titulo: 'Pizza 35cm (2ª)', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS, tamanhoCodigo: 'G' },
+      { id: 'bebida1', titulo: 'Refrigerante 1,5 L ou 2 L', quantidade: 1, opcoesIds: BEBIDAS_GARRAFA_IDS },
     ],
   },
   {
@@ -807,22 +823,22 @@ export const produtos: Produto[] = [
     nome: 'Combo Festa',
     slug: 'combo-festa',
     categoria: 'combos',
-    descricao: '3 Pizzas 35cm (sabores tradicionais) + 2 Refrigerantes 2L.',
-    ingredientes: ['3 Pizzas 35cm (sabores tradicionais)', '2 Refrigerantes 2L'],
+    descricao: '3 Pizzas 35cm (sabores tradicionais) + 2 Refrigerantes 1,5 L ou 2 L.',
+    ingredientes: ['3 Pizzas 35cm (sabores tradicionais)', '2 Refrigerantes 1,5 L ou 2 L'],
     alergenos: ['Contém glúten e lactose.'],
     tempoPreparoMin: 38,
     imagem: '/combos/combo-festa.png',
     imagemDestaque: '/combos/combo-festa.png',
-    precos: { P: 168, M: 168, G: 168 },
+    precos: { P: 174.97, M: 174.97, G: 174.97 },
     comboPrecoBebidaSeparado: true,
     massas: [],
     adicionais: [],
     comboItens: [
-      { id: 'pizza1', titulo: 'Pizza 35cm (1ª)', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS },
-      { id: 'pizza2', titulo: 'Pizza 35cm (2ª)', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS },
-      { id: 'pizza3', titulo: 'Pizza 35cm (3ª)', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS },
-      { id: 'bebida1', titulo: 'Refrigerante 2L (1º)', quantidade: 1, opcoesIds: BEBIDAS_2L_IDS },
-      { id: 'bebida2', titulo: 'Refrigerante 2L (2º)', quantidade: 1, opcoesIds: BEBIDAS_2L_IDS },
+      { id: 'pizza1', titulo: 'Pizza 35cm (1ª)', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS, tamanhoCodigo: 'G' },
+      { id: 'pizza2', titulo: 'Pizza 35cm (2ª)', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS, tamanhoCodigo: 'G' },
+      { id: 'pizza3', titulo: 'Pizza 35cm (3ª)', quantidade: 1, opcoesIds: PIZZAS_TRAD_IDS, tamanhoCodigo: 'G' },
+      { id: 'bebida1', titulo: 'Refrigerante 1,5 L ou 2 L (1º)', quantidade: 1, opcoesIds: BEBIDAS_GARRAFA_IDS },
+      { id: 'bebida2', titulo: 'Refrigerante 1,5 L ou 2 L (2º)', quantidade: 1, opcoesIds: BEBIDAS_GARRAFA_IDS },
     ],
   },
 ]
@@ -898,6 +914,8 @@ const slugLegadoParaId: Record<string, string> = {
   p23: 'p6',
   p26: 'p8',
   'guarana-2l': 'be-guarana-2l',
+  'guarana-mineiro-15l': 'be-guarana-15l',
+  'refrigerante-guarana-mineiro-15l': 'be-guarana-15l',
   /* Bebidas Gatorade removidas do cardápio — links antigos caem no Limão */
   'gt-tropical': 'gt-limao',
   'gt-melancia': 'gt-limao',

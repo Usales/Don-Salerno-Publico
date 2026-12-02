@@ -41,6 +41,8 @@ export interface ComboItemSlot {
   quantidade: number
   /** IDs de produtos disponíveis para este slot. */
   opcoesIds: string[]
+  /** Tamanho cobrado no slot (pizzas: P = 25 cm, G = 35 cm). */
+  tamanhoCodigo?: TamanhoCodigo
 }
 
 /** Seleção do usuário para um slot de combo. */

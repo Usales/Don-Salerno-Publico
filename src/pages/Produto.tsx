@@ -8,7 +8,7 @@ import { rotulosCategoria } from '@/data/categorias'
 import { getProdutoPorId, getProdutosPorCategoria, PEDIDO_MINIMO_ESFIHAS } from '@/data/produtos'
 import { usePageTitle } from '@/hooks/usePageTitle'
 import { brl } from '@/lib/format'
-import { precoComboUnitario } from '@/lib/precoCombo'
+import { precoComboUnitario, tamanhoSlotCombo } from '@/lib/precoCombo'
 import { produtoPath } from '@/lib/produtoPath'
 import { useCart } from '@/stores/useCart'
 import { useReviews } from '@/stores/useReviews'
@@ -392,8 +392,8 @@ export function Produto() {
                       <option value="">Escolha o sabor</option>
                       {opcoes.map((op) => (
                         <option key={op!.id} value={op!.id}>
-                          {op!.categoria === 'bebidas' && produto.comboPrecoBebidaSeparado
-                            ? `${op!.nome} — ${brl(op!.precos.P)}`
+                          {produto.comboPrecoBebidaSeparado
+                            ? `${op!.nome} — ${brl(op!.precos[tamanhoSlotCombo(slot)])}`
                             : op!.nome}
                         </option>
                       ))}
