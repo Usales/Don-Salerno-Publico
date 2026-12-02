@@ -11,9 +11,10 @@ describe('categorias', () => {
     ])
   })
 
-  it('oculta calzones nas abas do cardápio sem remover do catálogo', () => {
-    expect(categoriasCardapioVisiveis).toEqual(['pizzas', 'esfihas', 'combos', 'bebidas'])
+  it('oculta calzones e esfihas nas abas do cardápio sem remover do catálogo', () => {
+    expect(categoriasCardapioVisiveis).toEqual(['pizzas', 'combos', 'bebidas'])
     expect(categoriasOrdenadas).toContain('calzones')
+    expect(categoriasOrdenadas).toContain('esfihas')
   })
 
   it('expõe rótulos em português', () => {

@@ -46,7 +46,7 @@ export function Cardapio() {
       if (idx < 0) return
 
       if (dx > 0) {
-        // Dedo desliza para a direita → próxima categoria (ex.: Pizzas → Esfihas)
+        // Dedo desliza para a direita → próxima categoria (ex.: Pizzas → Combos)
         const next = validas[(idx + 1) % validas.length]
         navigate(`/cardapio/${next}`)
       } else {

@@ -76,9 +76,9 @@ export function Produto() {
             ? { P: 'Combo', M: 'Combo', G: 'Combo' }
             : categoriaProduto === 'pizzas'
               ? {
-                  P: 'Brotinho - 25CM (6 fatias)',
-                  M: 'M',
-                  G: 'Grande 35CM (8 fatias)',
+                  P: 'Pequena 25 cm (6 fatias)',
+                  M: 'Pequena 25 cm (6 fatias)',
+                  G: 'Grande 35 cm (8 fatias)',
                 }
               : { P: 'P', M: 'M', G: 'G' },
     [categoriaProduto],

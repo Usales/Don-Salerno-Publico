@@ -95,8 +95,19 @@ export function CardapioProductCard({ produto: p }: { produto: Produto }) {
         <h3 className="pcard__nome">{p.nome}</h3>
         <p className="pcard__meta">{p.descricao}</p>
         <div className="pcard__preco-block">
-          <span className="pcard__preco-label">A partir de</span>
-          <span className="pcard__preco">{brl(precoExibido)}</span>
+          {p.categoria === 'pizzas' ? (
+            <>
+              <span className="pcard__preco-label">Pequena / Grande</span>
+              <span className="pcard__preco">
+                {brl(p.precos.P)} · {brl(p.precos.G)}
+              </span>
+            </>
+          ) : (
+            <>
+              <span className="pcard__preco-label">A partir de</span>
+              <span className="pcard__preco">{brl(precoExibido)}</span>
+            </>
+          )}
         </div>
       </Link>
       <button

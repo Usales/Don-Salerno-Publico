@@ -17,7 +17,7 @@ export const categoriasOrdenadas: Categoria[] = [
 ]
 
 /** Categorias ocultas nas abas do cardápio (produtos e imagens permanecem no catálogo). */
-const CATEGORIAS_CARDAPIO_OCULTAS: Categoria[] = ['calzones']
+const CATEGORIAS_CARDAPIO_OCULTAS: Categoria[] = ['calzones', 'esfihas']
 
 export const categoriasCardapioVisiveis: Categoria[] = categoriasOrdenadas.filter(
   (c) => !CATEGORIAS_CARDAPIO_OCULTAS.includes(c),

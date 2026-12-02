@@ -3,8 +3,8 @@ import './HomeMarqueeStrip.css'
 /** Palavras da faixa (única) em estilo display. */
 const TEXTO_DISPLAY = [
   'Pizza napolitana',
-  'Esfiha aberta',
-  'Calzone',
+  'Pizza grande',
+  'Combos',
   'Forno alto',
   'Massa fresca',
   'Tradição italiana',

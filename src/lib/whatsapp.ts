@@ -1,4 +1,6 @@
-export const WHATSAPP_PIZZARIA = '351912754580'
+import { empresa } from '@/data/empresa'
+
+export const WHATSAPP_PIZZARIA = empresa.whatsappDigits
 
 export type ItemPedido = {
   nome: string

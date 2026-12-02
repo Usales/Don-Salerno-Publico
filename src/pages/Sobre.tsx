@@ -26,12 +26,12 @@ export function Sobre() {
             }}
           />
           <figcaption style={{ marginTop: '0.75rem', fontSize: '0.95rem', opacity: 0.8 }}>
-            Quem está por trás de cada pizza e cada esfiha
+            Quem está por trás de cada pizza
           </figcaption>
         </figure>
 
         <p>
-          Somos uma pizzaria e esfiharia de Goiânia com raízes italianas e coração brasileiro. Aqui a receita não vem de
+          Somos uma pizzaria de Goiânia com raízes italianas e coração brasileiro. Aqui a receita não vem de
           manual corporativo: vem da cozinha, do forno e do cuidado com cada pedido.
         </p>
         <p>
@@ -39,7 +39,7 @@ export function Sobre() {
           Não somos uma fábrica: somos uma cozinha que ama o que faz. Vem sentir o cheiro do forno a lenha.
         </p>
         <p>
-          Cada pizza, esfiha e calzone é montado na hora, com ingredientes frescos e o padrão de sabor que você
+          Cada pizza é montada na hora, com ingredientes frescos e o padrão de sabor que você
           reconhece a cada visita. Informamos alérgenos com transparência, em conformidade com a legislação brasileira.
         </p>
 

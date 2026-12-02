@@ -93,13 +93,9 @@ function heroSlidesParaCategoria(cat: Categoria): HeroSlide[] {
 
 const HERO_CARD_TABS: { categoria: Categoria; label: string }[] = [
   { categoria: 'pizzas', label: 'Pizza' },
-  { categoria: 'esfihas', label: 'Esfihas' },
   { categoria: 'combos', label: 'Combos' },
   { categoria: 'bebidas', label: 'Bebidas' },
 ]
-
-const HERO_CARD_TABS_PRIMEIRA_LINHA = HERO_CARD_TABS.slice(0, 3)
-const HERO_CARD_TABS_INFERIOR = HERO_CARD_TABS.slice(3)
 
 const banners = [
   {
@@ -113,21 +109,21 @@ const banners = [
   },
   {
     tag: 'Don Salerno',
-    title: 'Esfihas abertas',
-    sub: 'Receita do dia',
+    title: 'Combos da casa',
+    sub: 'Pizza + refrigerante',
     ctaClass: 'home-banner__cta--orange' as const,
-    to: '/cardapio/esfihas',
+    to: '/cardapio/combos',
     img: '/home-banner-pizza-doce.png',
-    imgAlt: 'Pizza doce com chocolate e confeitos coloridos',
+    imgAlt: 'Combo de pizza e bebida Don Salerno',
   },
   {
     tag: 'Especial',
-    title: 'Calzone crocante',
-    sub: 'Sabor intenso',
+    title: 'Bebidas geladas',
+    sub: 'Refri, isotônico e água',
     ctaClass: 'home-banner__cta--red' as const,
-    to: '/cardapio/calzones/calzone-presunto',
+    to: '/cardapio/bebidas',
     img: '/home-banner-calzone.png',
-    imgAlt: 'Calzone cortado ao meio com pepperoni, mussarela e molho',
+    imgAlt: 'Bebidas para acompanhar a pizza',
   },
 ]
 
@@ -172,28 +168,14 @@ export function Home() {
       <section className="hero hero--fill" aria-label="Destaque principal">
         <div className="container hero__inner">
           <div className="hero__col hero__col--texto">
-            <p className="hero__eyebrow">Pizzaria &amp; esfiharia · Goiânia</p>
+            <p className="hero__eyebrow">Pizzaria · Goiânia</p>
             <h1 className="hero__titulo">Pizza artesanal de verdade, direto do forno alto</h1>
             <p className="hero__sub">
               Sabores clássicos e da casa, fermentação longa e ingredientes selecionados. Monte o pedido pelo cardápio.
             </p>
             <nav className="hero__cattabs" aria-label="Filtrar destaque do cardápio por categoria">
               <div className="hero__cattabs__row" role="tablist">
-                {HERO_CARD_TABS_PRIMEIRA_LINHA.map(({ categoria, label }) => (
-                  <button
-                    key={categoria}
-                    type="button"
-                    role="tab"
-                    aria-selected={heroCategoria === categoria}
-                    className={`hero__cattab${heroCategoria === categoria ? ' hero__cattab--on' : ''}`}
-                    onClick={() => setHeroCategoria(categoria)}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-              <div className="hero__cattabs__row hero__cattabs__row--inferior" role="tablist">
-                {HERO_CARD_TABS_INFERIOR.map(({ categoria, label }) => (
+                {HERO_CARD_TABS.map(({ categoria, label }) => (
                   <button
                     key={categoria}
                     type="button"

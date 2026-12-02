@@ -11,7 +11,7 @@ export function JsonLdRestaurant() {
       '@context': 'https://schema.org',
       '@type': 'Restaurant',
       name: 'Don Salerno',
-      servesCuisine: ['Pizza', 'Esfiha', 'Bebidas'],
+      servesCuisine: ['Pizza', 'Bebidas'],
       priceRange: '$$',
       url: typeof window !== 'undefined' ? window.location.origin : '',
     })

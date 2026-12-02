@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-export const PAGE_TITLE_DEFAULT = 'Don Salerno — Pizzaria & Esfiharia em Goiânia'
+export const PAGE_TITLE_DEFAULT = 'Don Salerno — Pizzaria em Goiânia'
 
 /** Define `<title>` dinâmico por rota (SEO e preview no WhatsApp). */
 export function usePageTitle(title?: string) {
