@@ -4,12 +4,14 @@
   background: var(--bg);
   border-bottom: 1px solid var(--border);
   position: sticky;
-  top: max(8px, env(safe-area-inset-top, 0px));
+  top: 0;
   z-index: 100;
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  overflow-x: hidden;
+  /* overflow-x:hidden forçaria clip no Y e corta o badge do carrinho */
+  overflow: visible;
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 .site-header__inner {
@@ -20,6 +22,29 @@
   padding: 0.5rem 0;
   flex-wrap: wrap;
   animation: header-slide-down 1.5s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+}
+
+@media (max-width: 767px) {
+  .site-header__inner {
+    gap: 0.5rem;
+  }
+
+  .site-header__brand {
+    flex: 1 1 auto;
+  }
+
+  .site-header__actions {
+    gap: 0.5rem;
+  }
+
+  .site-header__entrar {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.875rem;
+  }
+
+  .site-nav {
+    gap: 0.25rem 0.85rem;
+  }
 }
 
 @keyframes header-slide-down {
@@ -43,15 +68,24 @@
   font-size: 1.125rem;
   letter-spacing: -0.02em;
   order: 1;
+  min-width: 0;
 }
 
 .site-header__logo {
   width: 44px;
   height: 44px;
+  flex-shrink: 0;
   object-fit: contain;
   border-radius: 50%;
   background: var(--bg-soft);
   border: 1px solid var(--border);
+}
+
+.site-header__nome {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .site-nav {
@@ -122,6 +156,7 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  flex-shrink: 0;
 }
 
 .site-header__carrinho {
@@ -186,6 +221,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: 44px;
   padding: 0.5rem 1.25rem;
   font-size: 0.9375rem;
   font-weight: 600;
@@ -194,6 +230,7 @@
   background: var(--brand);
   border-radius: var(--radius-pill);
   border: none;
+  flex-shrink: 0;
   transition: background 0.15s ease;
 }
 
@@ -219,9 +256,9 @@
   overscroll-behavior-x: none;
 }
 
-/* Home: overflow visible para animações do hero carousel (throw) */
+/* Home: clip local no .hero; main não gera scroll horizontal */
 .main-area--home {
-  overflow-x: visible;
+  overflow-x: hidden;
 }
 
 /* Rodapé corporativo (fundo escuro, colunas, dados cadastrais) */
@@ -231,6 +268,8 @@
   --site-footer-line: rgba(255, 255, 255, 0.1);
   margin-top: auto;
   padding: 2.75rem 0 1.75rem;
+  /* Espaço para o FAB do WhatsApp + home indicator */
+  padding-bottom: max(1.75rem, calc(env(safe-area-inset-bottom, 0px) + 4.5rem));
   background: linear-gradient(180deg, #1c1917 0%, #141210 100%);
   color: var(--site-footer-muted);
   border-top: 1px solid var(--site-footer-line);
@@ -331,8 +370,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--site-footer-line);
@@ -419,6 +458,8 @@
   box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.08);
   padding-top: 1rem;
   padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
 }
 
 .cookie-banner__titulo {
@@ -465,14 +506,14 @@
   font-size: 1.25rem;
 }
 
-/* Altura estimada do header (uma linha / duas em mobile) — hero full-view abaixo dele */
+/* Fallback até o ResizeObserver do Header medir a altura real */
 :root {
   --layout-header-offset: 80px;
 }
 
 @media (max-width: 767px) {
   :root {
-    --layout-header-offset: 126px;
+    --layout-header-offset: 152px;
   }
 }
 
@@ -481,6 +522,7 @@
   background: var(--bg);
   padding: 3rem 0 3.5rem;
   border-bottom: 1px solid var(--border);
+  overflow-x: clip;
 }
 
 /* Primeira dobra: ocupa o restante da viewport inicial (abaixo do header fixo) */
@@ -544,13 +586,13 @@
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  overflow-x: visible;
+  overflow-x: clip;
 }
 
 @media (max-width: 899px) {
   .hero__col--visual {
     justify-content: flex-start;
-    overflow: visible;
+    overflow-x: clip;
   }
 
   /* Legenda e dots não encolhem nem ficam atrás de sombras do palco */
@@ -1053,6 +1095,7 @@ button.hero__cattab {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: 44px;
   padding: 0.55rem 1rem;
   font-size: 0.9375rem;
   font-weight: 600;
@@ -1363,8 +1406,8 @@ button.hero__cattab {
   top: 0.65rem;
   right: 0.65rem;
   z-index: 4;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   display: inline-grid;
   place-items: center;
   padding: 0;
@@ -1559,13 +1602,24 @@ button.hero__cattab {
 
 .tabs {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0;
   margin: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .tabs a {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-height: 44px;
   padding: 0.75rem 1rem;
   text-decoration: none;
   font-weight: 600;
@@ -1911,8 +1965,8 @@ button.hero__cattab {
 /* Botão flutuante WhatsApp (mobile-first) */
 .whatsapp-float {
   position: fixed;
-  bottom: 1.25rem;
-  right: 1.25rem;
+  bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+  right: max(1.25rem, env(safe-area-inset-right, 0px));
   z-index: 90;
   display: flex;
   align-items: center;

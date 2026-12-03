@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { EMPTY_STATE_MASCOTE_SRC } from '@/components/EmptyStateMascote'
-import { HomeBannersMarquee } from '@/components/HomeBannersMarquee'
 import { HomeMarqueeStrip } from '@/components/HomeMarqueeStrip'
 import { HomePopularMarquee } from '@/components/HomePopularMarquee'
 import { useHeroCarousel, type HeroSlide } from '@/hooks/useHeroCarousel'
@@ -97,39 +96,8 @@ const HERO_CARD_TABS: { categoria: Categoria; label: string }[] = [
   { categoria: 'bebidas', label: 'Bebidas' },
 ]
 
-const banners = [
-  {
-    tag: 'Na semana',
-    title: 'Pizza forno alto',
-    sub: 'Oferta por tempo limitado',
-    ctaClass: 'home-banner__cta--red' as const,
-    to: '/cardapio/pizzas',
-    img: '/home-banner-pizza.png',
-    imgAlt: 'Pizza Margherita com mussarela, molho de tomate, manjericão e borda levemente caramelizada',
-  },
-  {
-    tag: 'Don Salerno',
-    title: 'Combos da casa',
-    sub: 'Pizza + refrigerante',
-    ctaClass: 'home-banner__cta--orange' as const,
-    to: '/cardapio/combos',
-    img: '/home-banner-pizza-doce.png',
-    imgAlt: 'Combo de pizza e bebida Don Salerno',
-  },
-  {
-    tag: 'Especial',
-    title: 'Bebidas geladas',
-    sub: 'Refri, isotônico e água',
-    ctaClass: 'home-banner__cta--red' as const,
-    to: '/cardapio/bebidas',
-    img: '/home-banner-calzone.png',
-    imgAlt: 'Bebidas para acompanhar a pizza',
-  },
-]
-
 export function Home() {
   usePageTitle('Home — Pizza Artesanal')
-  const [showScrollTop, setShowScrollTop] = useState(false)
   const [heroCategoria, setHeroCategoria] = useState<Categoria>('pizzas')
 
   const heroSlides = useMemo(() => heroSlidesParaCategoria(heroCategoria), [heroCategoria])
@@ -141,22 +109,11 @@ export function Home() {
     swipeMinPx: 56,
   })
 
-  useEffect(() => {
-    const onScroll = () => setShowScrollTop(window.scrollY > 380)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   const heroSlide = carousel.slide
   const heroSlideAtivo = carousel.slideAtivo
   const heroThrowing = carousel.throwing
   const captionSlide =
     carousel.throwState.phase === 'running' ? carousel.throwState.to : heroSlide
-
-  const scrollToTop = useCallback(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }, [])
 
   const onHeroVisualPointerDown = carousel.onPointerDown
   const onHeroVisualPointerUp = carousel.onPointerUp
@@ -270,7 +227,7 @@ export function Home() {
 
       <HomeMarqueeStrip />
 
-      <section className="home-fold2" aria-label="Destaques e promoções">
+      <section className="home-fold2" aria-label="Destaques">
         <div className="container home-fold2__inner">
           <section className="home-popular" aria-labelledby="home-popular-titulo">
             <h2 id="home-popular-titulo" className="home-popular__title">
@@ -278,20 +235,8 @@ export function Home() {
             </h2>
             <HomePopularMarquee items={populares} />
           </section>
-
-          <section className="home-banners" aria-label="Promoções">
-            <HomeBannersMarquee banners={banners} />
-          </section>
         </div>
       </section>
-
-      {showScrollTop && (
-        <button type="button" className="home-scroll-top" onClick={scrollToTop} aria-label="Voltar ao topo">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
-            <path d="M12 19V5M5 12l7-7 7 7" />
-          </svg>
-        </button>
-      )}
     </div>
   )
 }

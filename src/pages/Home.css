@@ -47,7 +47,14 @@
 .home-fold2 .home-popular__title {
   position: relative;
   z-index: 1;
-  transform: translateY(calc(-1cm + 3.5px + 2cm - 0.5cm));
+  transform: translateY(-0.35rem);
+}
+
+@media (max-width: 767px) {
+  .home-fold2 .home-popular__title {
+    transform: translateY(0);
+    margin-bottom: 1.25rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -64,7 +71,8 @@
   width: 100%;
   max-width: 100%;
   cursor: grab;
-  touch-action: none;
+  /* Permite scroll vertical da página; o drag horizontal fica no JS do marquee */
+  touch-action: pan-y pinch-zoom;
 }
 
 .home-popular__marquee:active {
@@ -158,7 +166,7 @@
   color: inherit;
   text-align: center;
   margin-top: 0;
-  padding: clamp(5.5rem, 10vw, 8.75rem) 25px 30px;
+  padding: clamp(5.5rem, 10vw, 8.75rem) clamp(0.75rem, 4vw, 1.5rem) clamp(1rem, 3vw, 1.875rem);
   border-radius: 16px;
   background: linear-gradient(rgba(255, 255, 255, 0.3) 0%, rgb(255, 255, 255) 63.33%);
   border: 1px solid rgba(210, 210, 209, 0.45);
@@ -268,227 +276,3 @@
   margin: 0;
 }
 
-/* Banners promocionais */
-.home-banners {
-  padding: 0;
-  margin: 0;
-}
-
-@keyframes home-banners-marquee-right {
-  from {
-    transform: translateX(-50%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-.home-banners__marquee {
-  overflow: hidden;
-  mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 96%, transparent 100%);
-  cursor: grab;
-  touch-action: none;
-}
-
-.home-banners__marquee:active {
-  cursor: grabbing;
-}
-
-.home-banners__marquee:hover .home-banners__track:not(.home-banners__track--js) {
-  animation-play-state: paused;
-}
-
-.home-banners__track {
-  display: flex;
-  width: max-content;
-  animation: home-banners-marquee-right 44s linear infinite;
-}
-
-.home-banners__track--js {
-  animation: none !important;
-  will-change: transform;
-}
-
-.home-banners__set {
-  display: flex;
-  gap: 1rem;
-  padding-right: 1rem;
-}
-
-.home-banner {
-  position: relative;
-  display: block;
-  flex: 0 0 312px;
-  width: 312px;
-  text-decoration: none;
-  color: inherit;
-  border-radius: 14px;
-  overflow: hidden;
-  min-height: 200px;
-  background: linear-gradient(135deg, #1c1c1c 0%, #2d2d2d 45%, #252525 100%);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-  transition: transform 0.2s ease;
-}
-
-.home-banner:hover {
-  transform: translateY(-2px);
-}
-
-@media (max-width: 720px) {
-  .home-banner {
-    flex: 0 0 min(88vw, 312px);
-    width: min(88vw, 312px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-banners__marquee {
-    cursor: default;
-    touch-action: auto;
-  }
-
-  .home-banners__track {
-    animation: none;
-    transform: none;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: 100%;
-    max-width: 1100px;
-    margin-inline: auto;
-  }
-
-  .home-banners__set[aria-hidden='true'] {
-    display: none;
-  }
-
-  .home-banners__set {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-}
-
-.home-banner__inner {
-  position: relative;
-  z-index: 2;
-  padding: 1.25rem 1rem 2.75rem;
-  min-height: 200px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 58%;
-}
-
-.home-banner__tag {
-  display: inline-block;
-  font-size: 0.5625rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #fff;
-  background: var(--brand);
-  padding: 0.2rem 0.5rem;
-  border-radius: 3px;
-  margin-bottom: 0.5rem;
-}
-
-.home-banner__title {
-  font-size: clamp(0.95rem, 2vw, 1.15rem);
-  font-weight: 800;
-  line-height: 1.15;
-  color: #fff;
-  margin: 0 0 0.35rem;
-  letter-spacing: 0.01em;
-}
-
-.home-banner__sub {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  color: #fb923c;
-  margin: 0 0 1rem;
-  text-transform: capitalize;
-}
-
-.home-banner__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.625rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 0.5rem 0.85rem;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  color: #fff;
-  margin-top: auto;
-}
-
-.home-banner__cta--red {
-  background: var(--brand);
-}
-
-.home-banner__cta--orange {
-  background: #ea580c;
-}
-
-.home-banner__photo {
-  position: absolute;
-  right: 0;
-  bottom: 28px;
-  width: 48%;
-  max-width: 200px;
-  height: 140px;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 8px 0 0 8px;
-  box-shadow: -6px 6px 20px rgba(0, 0, 0, 0.35);
-}
-
-.home-banner__floor {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 28px;
-  z-index: 1;
-  background-color: #5c4033;
-  background-image: url('/home-banner-floor-wood.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.25);
-}
-
-/* Voltar ao topo */
-.home-scroll-top {
-  position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  z-index: 200;
-  width: 44px;
-  height: 44px;
-  border: none;
-  border-radius: 6px;
-  background: #f97316;
-  color: #fff;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 16px rgba(249, 115, 22, 0.45);
-  transition:
-    transform 0.15s ease,
-    background 0.15s ease;
-}
-
-.home-scroll-top:hover {
-  background: #ea580c;
-  transform: scale(1.05);
-}
-
-.home-scroll-top svg {
-  width: 22px;
-  height: 22px;
-}

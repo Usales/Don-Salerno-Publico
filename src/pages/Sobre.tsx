@@ -63,10 +63,10 @@ export function Sobre() {
         </p>
         <ul className="sobre-page__lista">
           <li>
-            <strong>Horário:</strong> todos os dias, das 18h às 23h
+            <strong>Horário:</strong> de quarta-feira a domingo, das 18h às 23h
           </li>
           <li>
-            <strong>Fechado:</strong> às terças-feiras
+            <strong>Fechado:</strong> às segundas e terças-feiras
           </li>
           <li>
             <strong>Retirada:</strong> no balcão da pizzaria (não fazemos entregas)

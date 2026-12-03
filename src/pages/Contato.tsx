@@ -25,7 +25,7 @@ export function Contato() {
           <a href={empresa.telefoneHref}>{empresa.telefoneLabel}</a>
         </p>
         <p>
-          <strong>Horário:</strong> segunda a domingo, 17h às 23h
+          <strong>Horário:</strong> segunda a domingo, 18h às 23h
         </p>
         <h2>Mapa</h2>
         <p className="contato-map__lead">

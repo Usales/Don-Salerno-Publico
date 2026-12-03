@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { useCart } from '@/stores/useCart'
 
@@ -18,12 +19,34 @@ function isLikelyMobile(): boolean {
   return false
 }
 
+function syncHeaderOffset(el: HTMLElement) {
+  const h = Math.ceil(el.getBoundingClientRect().height)
+  const root = document.documentElement
+  root.style.setProperty('--layout-header-offset', `${h}px`)
+  root.style.setProperty('scroll-padding-top', `${h}px`)
+}
+
 export function Header() {
   const loc = useLocation()
+  const headerRef = useRef<HTMLElement>(null)
   const itensNoCarrinho = useCart((s) => s.itens.reduce((acc, i) => acc + i.quantidade, 0))
 
+  useEffect(() => {
+    const el = headerRef.current
+    if (!el) return
+
+    syncHeaderOffset(el)
+    const ro = new ResizeObserver(() => syncHeaderOffset(el))
+    ro.observe(el)
+    return () => {
+      ro.disconnect()
+      document.documentElement.style.removeProperty('--layout-header-offset')
+      document.documentElement.style.removeProperty('scroll-padding-top')
+    }
+  }, [])
+
   return (
-    <header className="site-header">
+    <header ref={headerRef} className="site-header">
       <div className="site-header__inner container">
         <Link to="/" className="site-header__brand">
           <img

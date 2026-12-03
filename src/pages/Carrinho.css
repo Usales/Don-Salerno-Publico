@@ -1,9 +1,8 @@
-/* Mobile-first: base = viewport estreita; amplia em ≥720px */
-.cart-page {
+/* Mobile-first: horizontal vem só do .container (evita padding duplicado) */
+.cart-page.container {
   padding-top: 1rem;
   padding-bottom: max(2.5rem, env(safe-area-inset-bottom, 0px));
-  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
-  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+  /* left/right ficam com .container */
   width: 100%;
   max-width: min(1100px, 100%);
   box-sizing: border-box;
@@ -12,10 +11,9 @@
 }
 
 @media (min-width: 720px) {
-  .cart-page {
-    padding: 1.5rem 1rem max(3rem, env(safe-area-inset-bottom, 0px));
-    padding-left: max(1rem, env(safe-area-inset-left, 0px));
-    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  .cart-page.container {
+    padding-top: 1.5rem;
+    padding-bottom: max(3rem, env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -414,6 +412,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0.35rem;
   border: none;
   background: transparent;
